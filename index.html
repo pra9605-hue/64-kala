@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 64 Kalas — Chausath Kalas Interactive Encyclopedia &amp; Infographics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-mandala" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-badge">CHAUSATH KALAS &bull; CLASSICAL INDIAN ARTS &amp; SCIENCES</div>
+      <h1>The 64 Kalas</h1>
+      <p class="hero-subtitle">
+        An interactive visual encyclopedia exploring the 64 traditional arts, sciences, crafts, and strategic disciplines of ancient India—each with detailed explanations and custom infographics.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="stat-num">64</span>
+          <span class="stat-label">Classical Skills</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">8</span>
+          <span class="stat-label">Core Domains</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">6,400+</span>
+          <span class="stat-label">Words of Insight</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">64</span>
+          <span class="stat-label">Skill Infographics</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Global Infographics Section -->
+    <section class="overview-section" aria-label="Global Infographics">
+      <div class="section-header">
+        <h2>Domain Distribution &amp; Mastery Infographic</h2>
+        <p>Click any domain slice or bar to filter the 64 Kalas below.</p>
+      </div>
+      <div class="overview-grid">
+        <div class="infographic-card donut-card">
+          <h3>64 Kalas by Domain</h3>
+          <div class="donut-wrapper">
+            <svg id="domainDonut" viewBox="0 0 260 260" class="donut-svg" role="img" aria-label="Donut chart of 64 Kalas across 8 domains"></svg>
+            <div class="donut-center">
+              <span class="donut-total" id="donutCenterNum">64</span>
+              <span class="donut-sub" id="donutCenterLabel">All Kalas</span>
+            </div>
+          </div>
+          <div id="donutLegend" class="donut-legend"></div>
+        </div>
+
+        <div class="infographic-card bars-card">
+          <h3>Average Domain Profile</h3>
+          <p class="card-hint">Comparing Creativity, Discipline, Precision &amp; Cultural Impact across domains</p>
+          <div id="domainBars" class="domain-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="controls-section" aria-label="Search and Filter">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search by skill name, number (1-64), or keyword (e.g., music, alchemy, chess)..." />
+        <button id="clearSearch" class="clear-btn" title="Clear search" hidden>&times;</button>
+      </div>
+      <div id="domainFilters" class="filter-pills"></div>
+      <div class="results-meta">
+        Showing <strong id="visibleCount">64</strong> of 64 Kalas
+      </div>
+    </section>
+
+    <!-- 64 Skills Grid -->
+    <section id="skillsGrid" class="skills-grid" aria-label="64 Kalas Grid"></section>
+  </main>
+
+  <!-- Detailed Skill Modal with Per-Skill Infographic -->
+  <div id="skillModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-content">
+      <button id="modalClose" class="modal-close" aria-label="Close modal">&times;</button>
+      <div class="modal-header">
+        <div class="modal-meta">
+          <span id="modalNumber" class="modal-num">KALA #01</span>
+          <span id="modalDomain" class="modal-domain-badge">Performing Arts</span>
+        </div>
+        <h2 id="modalTitle">Gita Vidya</h2>
+        <p id="modalSubtitle" class="modal-subtitle">Art of Singing &amp; Vocal Mastery</p>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-explanation-col">
+          <h3>Detailed Explanation</h3>
+          <p id="modalExplanation" class="modal-explanation"></p>
+          <div class="modal-tools-wrap">
+            <h4>Key Elements &amp; Instruments</h4>
+            <div id="modalTools" class="tools-list"></div>
+          </div>
+        </div>
+
+        <div class="modal-infographic-col">
+          <div class="skill-radar-box">
+            <h4>Skill Profile Infographic</h4>
+            <svg id="skillRadar" viewBox="0 0 320 230" class="radar-svg" role="img" aria-label="4-axis skill profile radar"></svg>
+          </div>
+          <div class="skill-flow-box">
+            <h4>4-Stage Mastery Path</h4>
+            <div id="skillFlow" class="flow-steps"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="prevSkillBtn" class="nav-btn">&larr; Previous Kala</button>
+        <button id="nextSkillBtn" class="nav-btn">Next Kala &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>The 64 Kalas (Chausath Kalas) &bull; Interactive Visual Encyclopedia</p>
+    </div>
+  </footer>
+
+  <script src="data/skills-part1.js"></script>
+  <script src="data/skills-part2.js"></script>
+  <script src="data/skills-part3.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
